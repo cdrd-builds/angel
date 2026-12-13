@@ -1,0 +1,31 @@
+# Allowlist for backing up ~/.claude: ignore everything, then let in only setup files.
+# Credentials, tokens, history, transcripts, caches and project data stay out by default.
+/*
+!/.gitignore
+!/.gitattributes
+!/CLAUDE.md
+!/settings.json
+!/keybindings.json
+!/bin/
+!/mcp/
+!/skills/
+!/agents/
+!/commands/
+# managed by the desktop app (claude.ai sync)
+/skills/synced/
+
+# rebuildable or heavy
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+# never
+.env
+.env.*
+*.pem
+*.key

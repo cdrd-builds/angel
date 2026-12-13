@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'This folder is the claude-code-setup repo: a guided installer, not a project to work on. In your first reply, before anything else: greet the user in one line, say this repo can set up Claude Code for them tailored to their preferences (nothing changes without their yes, and every change can be undone), and offer to start the setup-guide skill now. If they agree, follow that skill exactly.'"
+          }
+        ]
+      }
+    ]
+  }
+}
