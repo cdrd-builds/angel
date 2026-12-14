@@ -4,6 +4,10 @@ A guided installer for [Claude Code](https://claude.com/claude-code). Open this 
 
 Nothing changes until you approve a preview. Everything it changes is backed up first, and one command undoes it.
 
+[![Watch the 30-second demo](media/demo-poster.jpg)](media/demo.mp4)
+
+▶ [Watch the 30-second demo](media/demo.mp4) (MP4, captions on screen)
+
 ## Quick start
 
 You need [Claude Code](https://claude.com/claude-code), [Git](https://git-scm.com/downloads) and [Python 3.8+](https://www.python.org/downloads/).
