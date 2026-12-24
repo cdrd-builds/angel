@@ -1,6 +1,6 @@
 ---
 name: setup-guide
-description: Guided, tailored install of this Claude Code setup repo into the user's own ~/.claude. Use when the user opens this repo, asks to set up / install / apply this configuration, wants to change which parts they use, or wants to undo the last setup run. Interviews them, previews every change, backs up first, then verifies.
+description: Guided, tailored install of Angel, this Claude Code setup repo, into the user's own ~/.claude. Use when the user opens this repo, asks to set up / install / apply this configuration, wants to change which parts they use, or wants to undo the last setup run. Interviews them, previews every change, backs up first, then verifies.
 ---
 
 # Setup guide

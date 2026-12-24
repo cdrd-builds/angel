@@ -1,6 +1,6 @@
-# Claude Setup Guide
+# Angel
 
-A guided installer for [Claude Code](https://claude.com/claude-code). Open this repo in Claude Code and it interviews you, then sets Claude up the way you work: which models to spend money on, how much it should ask before acting, long-term memory, a free-model helper, skills and a private backup of your setup.
+A guardian angel for your setup: a guided installer for [Claude Code](https://claude.com/claude-code). Open this repo in Claude Code and it interviews you, then sets Claude up the way you work: which models to spend money on, how much it should ask before acting, long-term memory, a free-model helper, skills and a private backup of your setup.
 
 Nothing changes until you approve a preview. Everything it changes is backed up first, and one command undoes it.
 
@@ -14,15 +14,15 @@ You need [Claude Code](https://claude.com/claude-code), [Git](https://git-scm.co
 
 **Windows (PowerShell)**
 ```powershell
-git clone https://github.com/cdrd-builds/claude-setup-guide "$HOME\claude-setup-guide"
+git clone https://github.com/cdrd-builds/angel "$HOME\angel"
 ```
 ```powershell
-cd "$HOME\claude-setup-guide"; claude
+cd "$HOME\angel"; claude
 ```
 
 **macOS / Linux**
 ```bash
-git clone https://github.com/cdrd-builds/claude-setup-guide ~/claude-setup-guide && cd ~/claude-setup-guide && claude
+git clone https://github.com/cdrd-builds/angel ~/angel && cd ~/angel && claude
 ```
 
 Trust the folder when Claude Code asks, then say hi. Claude offers to start the guide. You can also type "run the setup guide" at any time.
