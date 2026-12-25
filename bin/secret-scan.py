@@ -33,7 +33,8 @@ def main(argv):
     if argv:
         files = {f: open(f, encoding="utf-8", errors="replace").read() for f in argv}
     else:
-        names = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"],
+        names = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR",
+                                "--ignore-submodules=all", "-z"],
                                capture_output=True, text=True, check=True).stdout.split("\0")
         files = {}
         for n in filter(None, names):

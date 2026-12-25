@@ -1,5 +1,5 @@
 """Self-test for apply.py. Run: python -I test_apply.py   (uses throwaway home folders only)"""
-import contextlib, io, json, os, shutil, sys, tempfile
+import contextlib, io, json, os, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import apply  # noqa: E402
@@ -51,6 +51,18 @@ def snapshot(root):
 
 check("settings lists gain items, keep order, no duplicates",
       apply.deep_merge({"a": [1, 3], "d": {"x": 1}}, {"a": [3, 2], "d": {"y": 2}}) == {"a": [1, 3, 2], "d": {"x": 1, "y": 2}})
+
+# the backup's secret check: a skill that is its own git repo must not crash it or hide a real secret
+with tempfile.TemporaryDirectory() as g:
+    def git(*a): subprocess.run(["git", "-C", g, *a], check=True, capture_output=True)
+    def scan(): return subprocess.run([sys.executable, "-I", os.path.join(apply.REPO, "bin", "secret-scan.py")], cwd=g, capture_output=True, text=True)
+    git("init"); git("init", "nested")
+    git("-C", "nested", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-m", "x")
+    git("add", "-A")
+    check("secret check skips a nested git repo", scan().returncode == 0)
+    open(os.path.join(g, "bad.txt"), "w").write("ghp_" + "a" * 36)
+    git("add", "bad.txt")
+    check("secret check still blocks a token next to it", "bad.txt:1: GitHub token" in scan().stderr)
 
 tmp = tempfile.mkdtemp(prefix="setup-guide-test-")
 # a copy of the repo with one sample skill, so the tests don't depend on which skills ship
